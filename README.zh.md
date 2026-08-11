@@ -48,7 +48,7 @@ PaperVaultQR 可将文本文件切分为多个二维码，生成适合打印的 
 pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 ```
 
-> **注意：** Linux 需要额外安装系统层面的 `zbar` 驱动（`sudo apt-get install libzbar0`）。如需本地打包 GUI，可再安装 `pyinstaller`。
+> **注意：** 源码运行时 Linux 需要额外安装系统层面的 `zbar` 驱动（Debian/Ubuntu：`sudo apt-get install libzbar0`；Fedora/RHEL：`sudo dnf install zbar`）。打包后的独立 GUI 可执行文件已内置 zbar，终端用户无需安装。
 
 ---
 

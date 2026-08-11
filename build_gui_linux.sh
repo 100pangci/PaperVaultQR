@@ -26,9 +26,22 @@ if ctypes.util.find_library("zbar") is None:
     sys.exit(1)
 PY
 then
-  echo "WARNING: libzbar was not found."
-  echo "         Install it with your package manager (for example: sudo apt-get install libzbar0)."
+  echo "ERROR: libzbar was not found."
+  echo "       The Linux build bundles libzbar.so into the executable,"
+  echo "       so it is a hard requirement for building."
+  echo "       Install it with your package manager:"
+  echo "         Debian/Ubuntu: sudo apt-get install libzbar0"
+  echo "         Fedora/RHEL:   sudo dnf install zbar"
+  echo "         Arch:          sudo pacman -S zbar"
+  exit 1
 fi
+
+ZBAR_LIB="$(ldconfig -p 2>/dev/null | awk -F' => ' '/libzbar\.so/{print $2; exit}')"
+if [ -z "$ZBAR_LIB" ]; then
+  echo "ERROR: libzbar was detected but its path could not be resolved via ldconfig."
+  exit 1
+fi
+echo "Found libzbar at: $ZBAR_LIB"
 
 echo
 echo "[3/4] Building PaperVaultQR GUI..."
@@ -40,6 +53,8 @@ pyinstaller --onefile --windowed --clean \
   --workpath build/pyinstaller \
   --specpath build/pyinstaller \
   --collect-all customtkinter \
+  --add-binary "$ZBAR_LIB:." \
+  --runtime-hook "$ROOT_DIR/pyzbar_linux_runtime_hook.py" \
   --add-data "$ROOT_DIR/build/pyinstaller/version.txt:." \
   --add-data "$ROOT_DIR/src/i18n/locales:i18n/locales" \
   --add-data "$ROOT_DIR/src/icon:icon" \
