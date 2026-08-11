@@ -44,7 +44,7 @@ then
   exit 1
 fi
 
-ZBAR_LIB="$(ldconfig -p 2>/dev/null | awk -F' => ' '/libzbar\.so/{print $2; exit}')"
+ZBAR_LIB="$(ldconfig -p 2>/dev/null | awk -F' => ' '/libzbar\.so/{lib=$2} END {print lib}')"
 if [ -z "$ZBAR_LIB" ]; then
   echo "ERROR: libzbar was detected but its path could not be resolved via ldconfig."
   exit 1
