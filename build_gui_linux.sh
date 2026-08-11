@@ -1,13 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "[1/4] Upgrading pip and checking dependencies..."
-python3 -m pip install --upgrade pip
-python3 -m pip install pyinstaller pyzbar Pillow segno python-docx customtkinter
-
-echo
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
+
+VENV_DIR="$ROOT_DIR/.venv"
+VENV_PY="$VENV_DIR/bin/python"
+
+echo "[1/4] Preparing isolated virtual environment..."
+if [ ! -x "$VENV_PY" ]; then
+  echo "  Creating virtual environment at $VENV_DIR ..."
+  python3 -m venv "$VENV_DIR"
+else
+  echo "  Reusing existing virtual environment: $VENV_DIR"
+fi
+"$VENV_PY" -m pip install --upgrade pip
+"$VENV_PY" -m pip install pyinstaller pyzbar Pillow segno python-docx customtkinter numpy reedsolo
 
 VERSION_SUFFIX=""
 if [ -n "${PAPERVAULTQR_VERSION:-}" ]; then
@@ -18,7 +26,7 @@ BUNDLE_VERSION="${PAPERVAULTQR_VERSION:-dev}"
 printf '%s\n' "$BUNDLE_VERSION" > build/pyinstaller/version.txt
 
 echo "[2/4] Checking system library requirements..."
-if ! python3 - <<'PY'
+if ! "$VENV_PY" - <<'PY'
 import ctypes.util
 import sys
 
@@ -47,7 +55,7 @@ echo
 echo "[3/4] Building PaperVaultQR GUI..."
 mkdir -p release build/pyinstaller
 
-pyinstaller --onefile --windowed --clean \
+"$VENV_PY" -m PyInstaller --onefile --windowed --clean \
   --name "PaperVaultQR-GUI${VERSION_SUFFIX}" \
   --distpath release \
   --workpath build/pyinstaller \
