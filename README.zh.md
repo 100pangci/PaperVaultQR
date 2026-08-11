@@ -4,8 +4,6 @@
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
 
-> **English** [README.md](README.md) · **日本語** [README.jp.md](README.jp.md) · **Русский** [README.ru.md](README.ru.md) · **조선어** [README.ko_kp.md](README.ko_kp.md)
-
 PaperVaultQR 可将文本文件切分为多个二维码，生成适合打印的 Word 文档；也可以从扫描后的二维码图片目录恢复原始内容。适合用于高熵加密数据的离线纸质备份，例如 Bitwarden 导出库、加密钱包助记词、GPG/PGP 密文等。
 
 ---

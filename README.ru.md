@@ -4,8 +4,6 @@
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
 
-> **English** [README.md](README.md) · **中文** [README.zh.md](README.zh.md) · **日本語** [README.jp.md](README.jp.md) · **조선어** [README.ko_kp.md](README.ko_kp.md)
-
 PaperVaultQR разбивает текстовые файлы на несколько QR-кодов, генерирует документ Word для печати и восстанавливает исходное содержимое из папки отсканированных QR-изображений. Предназначен для **офлайн-бумажного резервного копирования зашифрованных данных с высокой энтропией** — таких как экспортированные хранилища Bitwarden, зашифрованные seed-фразы кошельков или GPG/PGP-шифротекст.
 
 ---

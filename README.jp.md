@@ -4,8 +4,6 @@
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
 
-> **English** [README.md](README.md) · **中文** [README.zh.md](README.zh.md) · **Русский** [README.ru.md](README.ru.md) · **조선어** [README.ko_kp.md](README.ko_kp.md)
-
 PaperVaultQR は、テキストファイルを複数の QR コードに分割して印刷可能な Word 文書を生成し、スキャン済みの QR 画像フォルダから元の内容を復元します。高エントロピーな暗号データ（Bitwarden のエクスポート、暗号化ウォレットシード、GPG/PGP 暗号文など）のオフライン紙バックアップ向けに設計されています。
 
 ---

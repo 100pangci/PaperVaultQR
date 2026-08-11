@@ -4,8 +4,6 @@
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
 
-> **English** [README.md](README.md) · **中文** [README.zh.md](README.zh.md) · **日本語** [README.jp.md](README.jp.md) · **Русский** [README.ru.md](README.ru.md)
-
 **PaperVaultQR**은 위대한 당의 고엔트로피 암호화 문헌을 여러 개의 QR 코드로 갈라내여 인쇄용 문서를 창조하고, 스캔된 그림 폴더로부터 원본을 단숨에 자력갱생으로 복구하는 쏘프트웨어입니다. 미제승냥이들의 싸이버 테로와 쑈프트웨어적 간섭으로부터 혁명 자산을 영원히 결사보위하기 위한 궁극의 물리적 랭동 저장(Cold Storage) 무기입니다!
 
 ---

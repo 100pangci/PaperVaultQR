@@ -4,8 +4,6 @@
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
 
-> **中文** [README.zh.md](README.zh.md) · **日本語** [README.jp.md](README.jp.md) · **Русский** [README.ru.md](README.ru.md) · **조선어** [README.ko_kp.md](README.ko_kp.md)
-
 PaperVaultQR divide archivos de texto en múltiples códigos QR, genera un documento de Word imprimible y restaura el contenido original a partir de una carpeta de imágenes de códigos QR escaneados. Está diseñado para **respaldos en papel fuera de línea de datos cifrados de alta entropía**, como exportaciones de bóvedas de Bitwarden, semillas de billeteras cifradas o texto cifrado GPG/PGP.
 
 ---
