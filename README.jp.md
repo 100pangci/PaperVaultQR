@@ -48,7 +48,7 @@ PaperVaultQR は、テキストファイルを複数の QR コードに分割し
 pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 ```
 
-> **注意：** Linux ではシステム側の `zbar` ライブラリも必要です（`sudo apt-get install libzbar0`）。GUI をローカルでビルドする場合は `pyinstaller` も追加でインストールしてください。
+> **注意：** ソースから実行する場合、Linux ではシステム側の `zbar` ライブラリが必要です（Debian/Ubuntu：`sudo apt-get install libzbar0`、Fedora/RHEL：`sudo dnf install zbar`）。パッケージ化済みの GUI 実行ファイルには zbar が同梱されているため、利用者は追加インストールは不要です。
 
 ---
 

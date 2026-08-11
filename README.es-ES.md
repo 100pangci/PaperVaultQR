@@ -49,7 +49,7 @@ PaperVaultQR divide archivos de texto en múltiples códigos QR, genera un docum
 pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 ```
 
-> **Nota:** `pyzbar` requiere la biblioteca del sistema `zbar`. En Linux: `sudo apt-get install libzbar0`. Instale `pyinstaller` si desea compilar un ejecutable GUI independiente.
+> **Nota:** al ejecutar desde el código fuente, `pyzbar` requiere la biblioteca del sistema `zbar` en Linux: `sudo apt-get install libzbar0` (Debian/Ubuntu) o `sudo dnf install zbar` (Fedora/RHEL). El ejecutable GUI empaquetado ya incluye zbar, por lo que los usuarios finales no necesitan instalarlo.
 
 ---
 

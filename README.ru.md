@@ -48,7 +48,7 @@ PaperVaultQR разбивает текстовые файлы на нескол�
 pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 ```
 
-> **Примечание:** `pyzbar` требует системную библиотеку `zbar` на Linux (`sudo apt-get install libzbar0`). Установите `pyinstaller`, если требуется локальная сборка GUI.
+> **Примечание:** при запуске из исходников `pyzbar` требует системную библиотеку `zbar` на Linux (Debian/Ubuntu: `sudo apt-get install libzbar0`; Fedora/RHEL: `sudo dnf install zbar`). В готовый GUI-исполняемый файл zbar уже включён, поэтому пользователям устанавливать его не нужно.
 
 ---
 

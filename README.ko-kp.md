@@ -53,7 +53,7 @@
 pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 ```
 
-> _리눅스 동지들은 시스템 계층의 `zbar` 드라이버를 추가로 획득해야 합니다 (`sudo apt-get install libzbar0`). GUI 전위 무기를 로컬에서 조립하려면 `pyinstaller`도 보급하십시오._
+> _소스 코드에서 실행하는 경우, 리눅스 동지들은 시스템 계층의 `zbar` 드라이버를 추가로 획득해야 합니다 (Debian/Ubuntu: `sudo apt-get install libzbar0`, Fedora/RHEL: `sudo dnf install zbar`). 패키징된 GUI 실행 파일에는 zbar가 내장되어 있어 사용자는 추가 설치가 필요 없습니다._
 
 ---
 
