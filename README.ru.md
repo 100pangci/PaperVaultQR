@@ -1,5 +1,13 @@
 # PaperVaultQR
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Desktop / QR codes — Back up to paper"></p>
+
+<p align="center"><a href="README.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.jp.md">日本語</a> · <strong>Русский</strong> · <a href="README.ko-kp.md">한국어</a> · <a href="README.es-ES.md">Español</a></p>
+
+<p align="center"><a href="#guide-1">Скриншоты</a> &nbsp; · &nbsp; <a href="#guide-6">Быстрый старт</a> &nbsp; · &nbsp; <a href="#guide-3">Возможности</a></p>
+
 [![CI](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml/badge.svg)](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
@@ -7,6 +15,8 @@
 PaperVaultQR разбивает текстовые файлы на несколько QR-кодов, генерирует документ Word для печати и восстанавливает исходное содержимое из папки отсканированных QR-изображений. Предназначен для **офлайн-бумажного резервного копирования зашифрованных данных с высокой энтропией** — таких как экспортированные хранилища Bitwarden, зашифрованные seed-фразы кошельков или GPG/PGP-шифротекст.
 
 ---
+
+<a name="guide-1"></a>
 
 ## Скриншоты
 
@@ -19,6 +29,8 @@ PaperVaultQR разбивает текстовые файлы на нескол�
 | ![Светлый](Picture/LOGO_dark_white.png) | ![Тёмный](Picture/LOGO_white_dark.png) |
 
 ---
+
+<a name="guide-3"></a>
 
 ## Возможности
 
@@ -51,6 +63,8 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 > **Примечание:** при запуске из исходников `pyzbar` требует системную библиотеку `zbar` на Linux (Debian/Ubuntu: `sudo apt-get install libzbar0`; Fedora/RHEL: `sudo dnf install zbar`). В готовый GUI-исполняемый файл zbar уже включён, поэтому пользователям устанавливать его не нужно.
 
 ---
+
+<a name="guide-6"></a>
 
 ## Быстрый старт
 
@@ -255,3 +269,7 @@ python -m flake8 src/ --max-line-length=120
 - [reedsolo](https://pypi.org/project/reedsolo/) — коррекция ошибок Рида-Соломона
 - [Pillow](https://pypi.org/project/pillow/) — обработка изображений
 - [NumPy](https://numpy.org/) — численные расчёты
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ PaperVaultQR</a></p>

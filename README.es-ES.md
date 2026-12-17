@@ -1,5 +1,13 @@
 # PaperVaultQR
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Desktop / QR codes — Back up to paper"></p>
+
+<p align="center"><a href="README.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.jp.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.ko-kp.md">한국어</a> · <strong>Español</strong></p>
+
+<p align="center"><a href="#guide-1">Capturas de pantalla</a> &nbsp; · &nbsp; <a href="#guide-6">Inicio rápido</a> &nbsp; · &nbsp; <a href="#guide-3">Características</a></p>
+
 [![CI](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml/badge.svg)](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
@@ -7,6 +15,8 @@
 PaperVaultQR divide archivos de texto en múltiples códigos QR, genera un documento de Word imprimible y restaura el contenido original a partir de una carpeta de imágenes de códigos QR escaneados. Está diseñado para **respaldos en papel fuera de línea de datos cifrados de alta entropía**, como exportaciones de bóvedas de Bitwarden, semillas de billeteras cifradas o texto cifrado GPG/PGP.
 
 ---
+
+<a name="guide-1"></a>
 
 ## Capturas de pantalla
 
@@ -19,6 +29,8 @@ PaperVaultQR divide archivos de texto en múltiples códigos QR, genera un docum
 | ![Light](Picture/LOGO_dark_white.png) | ![Dark](Picture/LOGO_white_dark.png) |
 
 ---
+
+<a name="guide-3"></a>
 
 ## Características
 
@@ -52,6 +64,8 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 > **Nota:** al ejecutar desde el código fuente, `pyzbar` requiere la biblioteca del sistema `zbar` en Linux: `sudo apt-get install libzbar0` (Debian/Ubuntu) o `sudo dnf install zbar` (Fedora/RHEL). El ejecutable GUI empaquetado ya incluye zbar, por lo que los usuarios finales no necesitan instalarlo.
 
 ---
+
+<a name="guide-6"></a>
 
 ## Inicio rápido
 
@@ -255,3 +269,7 @@ python -m flake8 src/ --max-line-length=120
 - [reedsolo](https://pypi.org/project/reedsolo/) — Corrección de errores Reed-Solomon
 - [Pillow](https://pypi.org/project/pillow/) — Procesamiento de imágenes
 - [NumPy](https://numpy.org/) — Operaciones numéricas
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ PaperVaultQR</a></p>

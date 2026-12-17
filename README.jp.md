@@ -1,5 +1,13 @@
 # PaperVaultQR
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Desktop / QR codes — Back up to paper"></p>
+
+<p align="center"><a href="README.md">English</a> · <a href="README.zh.md">简体中文</a> · <strong>日本語</strong> · <a href="README.ru.md">Русский</a> · <a href="README.ko-kp.md">한국어</a> · <a href="README.es-ES.md">Español</a></p>
+
+<p align="center"><a href="#guide-1">画面例</a> &nbsp; · &nbsp; <a href="#guide-6">クイックスタート</a> &nbsp; · &nbsp; <a href="#guide-3">主な機能</a></p>
+
 [![CI](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml/badge.svg)](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
@@ -7,6 +15,8 @@
 PaperVaultQR は、テキストファイルを複数の QR コードに分割して印刷可能な Word 文書を生成し、スキャン済みの QR 画像フォルダから元の内容を復元します。高エントロピーな暗号データ（Bitwarden のエクスポート、暗号化ウォレットシード、GPG/PGP 暗号文など）のオフライン紙バックアップ向けに設計されています。
 
 ---
+
+<a name="guide-1"></a>
 
 ## 画面例
 
@@ -19,6 +29,8 @@ PaperVaultQR は、テキストファイルを複数の QR コードに分割し
 | ![ライト](Picture/LOGO_dark_white.png) | ![ダーク](Picture/LOGO_white_dark.png) |
 
 ---
+
+<a name="guide-3"></a>
 
 ## 主な機能
 
@@ -51,6 +63,8 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 > **注意：** ソースから実行する場合、Linux ではシステム側の `zbar` ライブラリが必要です（Debian/Ubuntu：`sudo apt-get install libzbar0`、Fedora/RHEL：`sudo dnf install zbar`）。パッケージ化済みの GUI 実行ファイルには zbar が同梱されているため、利用者は追加インストールは不要です。
 
 ---
+
+<a name="guide-6"></a>
 
 ## クイックスタート
 
@@ -254,3 +268,7 @@ python -m flake8 src/ --max-line-length=120
 - [reedsolo](https://pypi.org/project/reedsolo/) — Reed-Solomon 誤り訂正
 - [Pillow](https://pypi.org/project/pillow/) — 画像処理
 - [NumPy](https://numpy.org/) — 数値演算
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ PaperVaultQR</a></p>

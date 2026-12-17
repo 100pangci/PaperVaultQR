@@ -1,14 +1,24 @@
 # PaperVaultQR
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Desktop / QR codes — Back up to paper"></p>
+
+<p align="center"><strong>English</strong> · <a href="README.zh.md">简体中文</a> · <a href="README.jp.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.ko-kp.md">한국어</a> · <a href="README.es-ES.md">Español</a></p>
+
+<p align="center"><a href="#guide-1">Screenshots</a> &nbsp; · &nbsp; <a href="#guide-6">Quick Start</a> &nbsp; · &nbsp; <a href="#guide-3">Features</a></p>
+
 [![CI](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml/badge.svg)](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
 
-> **中文** [README.zh.md](README.zh.md) · **日本語** [README.jp.md](README.jp.md) · **Русский** [README.ru.md](README.ru.md) · **한국어** [README.ko-kp.md](README.ko-kp.md) · **Español** [README.es-ES.md](README.es-ES.md)
+
 
 PaperVaultQR splits text files into multiple QR codes, generates a printable Word document, and restores the original content from a folder of scanned QR images. It is designed for **offline paper backups of high-entropy encrypted data** — such as Bitwarden vault exports, encrypted wallet seeds, or GPG/PGP ciphertext.
 
 ---
+
+<a name="guide-1"></a>
 
 ## Screenshots
 
@@ -21,6 +31,8 @@ PaperVaultQR splits text files into multiple QR codes, generates a printable Wor
 | ![Light](Picture/LOGO_dark_white.png) | ![Dark](Picture/LOGO_white_dark.png) |
 
 ---
+
+<a name="guide-3"></a>
 
 ## Features
 
@@ -54,6 +66,8 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 > **Note:** `pyzbar` requires the system `zbar` library when running from source. On Linux: `sudo apt-get install libzbar0` (Debian/Ubuntu) or `sudo dnf install zbar` (Fedora/RHEL). The standalone GUI executable bundles zbar, so end users do not need to install it.
 
 ---
+
+<a name="guide-6"></a>
 
 ## Quick Start
 
@@ -257,3 +271,7 @@ python -m flake8 src/ --max-line-length=120
 - [reedsolo](https://pypi.org/project/reedsolo/) — Reed-Solomon error correction
 - [Pillow](https://pypi.org/project/pillow/) — image processing
 - [NumPy](https://numpy.org/) — numerical operations
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ PaperVaultQR</a></p>

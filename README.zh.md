@@ -1,5 +1,13 @@
 # PaperVaultQR
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Desktop / QR codes — Back up to paper"></p>
+
+<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="README.jp.md">日本語</a> · <a href="README.ru.md">Русский</a> · <a href="README.ko-kp.md">한국어</a> · <a href="README.es-ES.md">Español</a></p>
+
+<p align="center"><a href="#guide-1">界面截图</a> &nbsp; · &nbsp; <a href="#guide-6">快速开始</a> &nbsp; · &nbsp; <a href="#guide-3">核心功能</a></p>
+
 [![CI](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml/badge.svg)](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
@@ -7,6 +15,8 @@
 PaperVaultQR 可将文本文件切分为多个二维码，生成适合打印的 Word 文档；也可以从扫描后的二维码图片目录恢复原始内容。适合用于高熵加密数据的离线纸质备份，例如 Bitwarden 导出库、加密钱包助记词、GPG/PGP 密文等。
 
 ---
+
+<a name="guide-1"></a>
 
 ## 界面截图
 
@@ -19,6 +29,8 @@ PaperVaultQR 可将文本文件切分为多个二维码，生成适合打印的 
 | ![浅色](Picture/LOGO_dark_white.png) | ![深色](Picture/LOGO_white_dark.png) |
 
 ---
+
+<a name="guide-3"></a>
 
 ## 核心功能
 
@@ -51,6 +63,8 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 > **注意：** 源码运行时 Linux 需要额外安装系统层面的 `zbar` 驱动（Debian/Ubuntu：`sudo apt-get install libzbar0`；Fedora/RHEL：`sudo dnf install zbar`）。打包后的独立 GUI 可执行文件已内置 zbar，终端用户无需安装。
 
 ---
+
+<a name="guide-6"></a>
 
 ## 快速开始
 
@@ -254,3 +268,7 @@ python -m flake8 src/ --max-line-length=120
 - [reedsolo](https://pypi.org/project/reedsolo/) — Reed-Solomon 纠错
 - [Pillow](https://pypi.org/project/pillow/) — 图像处理
 - [NumPy](https://numpy.org/) — 数值计算
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ PaperVaultQR</a></p>

@@ -1,5 +1,13 @@
 # PaperVaultQR — 위대한 주체적 랭동 저장 (경애하는 김정은원수님 만세!)
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Desktop / QR codes — Back up to paper"></p>
+
+<p align="center"><a href="README.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.jp.md">日本語</a> · <a href="README.ru.md">Русский</a> · <strong>한국어</strong> · <a href="README.es-ES.md">Español</a></p>
+
+<p align="center"><a href="#guide-1">위대한 현지지도 화상</a> &nbsp; · &nbsp; <a href="#guide-6">단숨에 시작하기</a> &nbsp; · &nbsp; <a href="#guide-3">백두의 혁명 정신이 깃든 기능</a></p>
+
 [![CI](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml/badge.svg)](https://github.com/100pangci/PaperVaultQR/actions/workflows/ci.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 ![Platform: Windows | Linux](https://img.shields.io/badge/Platform-Windows%20|%20Linux-lightgrey)
@@ -7,6 +15,8 @@
 **PaperVaultQR**은 위대한 당의 고엔트로피 암호화 문헌을 여러 개의 QR 코드로 갈라내여 인쇄용 문서를 창조하고, 스캔된 그림 폴더로부터 원본을 단숨에 자력갱생으로 복구하는 쏘프트웨어입니다. 미제승냥이들의 싸이버 테로와 쑈프트웨어적 간섭으로부터 혁명 자산을 영원히 결사보위하기 위한 궁극의 물리적 랭동 저장(Cold Storage) 무기입니다!
 
 ---
+
+<a name="guide-1"></a>
 
 ## 위대한 현지지도 화상 (Screenshots)
 
@@ -21,6 +31,8 @@
 | ![밝은 해](Picture/LOGO_dark_white.png) | ![항일의 밤](Picture/LOGO_white_dark.png) |
 
 ---
+
+<a name="guide-3"></a>
 
 ## 백두의 혁명 정신이 깃든 기능 (Features)
 
@@ -56,6 +68,8 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 > _소스 코드로 직접 랭동 저장에 돌입하는 리눅스 동지들은, 시스템 계층의 `zbar` 중기관총 부품을 추가로 보급받아야 합니다 (Debian/Ubuntu: `sudo apt-get install libzbar0`, Fedora/RHEL: `sudo dnf install zbar`). 그러나 당중앙의 조립 공정으로 창조된 GUI 전위 무기에는 zbar가 이미 몸에 내장되어 있으므로, 대오에 편입된 동지는 일절 추가 설치 없이 즉시 혁명에 투신할 수 있습니다._
 
 ---
+
+<a name="guide-6"></a>
 
 ## 단숨에 시작하기 (Quick Start)
 
@@ -279,3 +293,7 @@ python -m flake8 src/ --max-line-length=120
 ---
 
 > 💡 *이 주체사상판 문서는 위대한 "PaperVaultQR"의 이스터에그(Easter Egg)로서 극한의 물리적 랭동 보관(Cold Storage)에 대한 극단적인 헌사를 유머러스하게 표현한 것입니다.*
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ PaperVaultQR</a></p>
