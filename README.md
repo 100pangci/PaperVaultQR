@@ -42,7 +42,7 @@ PaperVaultQR splits text files into multiple QR codes, generates a printable Wor
 - Preserve the original filename in the QR sequence for accurate recovery
 - Decode `png`, `jpg`, `jpeg` images from a scanned folder in filename order and restore text or binary data
 - Cross-block Reed-Solomon error correction — add redundant QR blocks (0–100%) to recover from missing or damaged scans
-- Desktop GUI (customtkinter) and CLI, with `auto` plus 22 built-in locales
+- Desktop GUI (customtkinter) and CLI, with `auto` plus 20 built-in locales
 
 ## Notes
 
@@ -105,9 +105,11 @@ python src/core/auto_split_qr.py --lang en_us path/to/input.txt
 python src/core/auto_split_qr.py --lang auto path/to/input.txt
 ```
 
+To set the recovery language, pass the scan directory to `auto_split_qr.py`. The standalone `scanner_decoder.py` reads its first argument as a directory and detects the language automatically.
+
 ```bash
-python src/core/scanner_decoder.py --lang ja_jp path/to/scanned_images_folder
-python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang ja_jp path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang auto path/to/scanned_images_folder
 ```
 
 ### Supported locales
@@ -117,6 +119,8 @@ python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
 ---
 
 ## GUI Features
+
+Set cross-block redundancy in the GUI before encoding. The GUI saves its settings in `~/.papervaultqr/config.json`. CLI encoding uses the built-in defaults, with redundancy off. A Reed–Solomon group can hold 255 blocks in total and needs at least two parity blocks. For more than 253 data blocks, the encoder warns and continues without redundancy. Check the log before printing.
 
 - Choosing one or more files to encode
 - Choosing a folder to decode
@@ -185,16 +189,15 @@ PaperVaultQR/
 │   ├── i18n/
 │   │   ├── core_texts.py       # CLI i18n strings
 │   │   ├── ui_texts.py         # GUI i18n strings
-│   │   └── locales/            # JSON translation files (22 locales)
+│   │   └── locales/            # JSON translation files (20 locales)
+│   ├── config.py               # ~/.papervaultqr/config.json
 │   ├── gui.py                  # Desktop GUI (customtkinter)
 │   ├── app_version.py          # Version helper
 │   └── icon/                   # Application icons
 ├── Picture/                    # Screenshots and logo assets
 ├── scripts/                    # Development helper scripts
-├── build/                      # Build artifacts
 ├── build_gui_exe.bat           # Windows PyInstaller build script
 ├── build_gui_linux.sh          # Linux PyInstaller build script
-├── gui.spec                    # PyInstaller spec file (legacy)
 └── .github/workflows/
     ├── ci.yml                  # Lint and import check
     └── release.yml             # Build & release on v* tag
@@ -207,6 +210,7 @@ PaperVaultQR/
 ### Windows
 
 ```bat
+python -m pip install numpy reedsolo
 build_gui_exe.bat
 ```
 
@@ -239,20 +243,9 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 PEP 8 with a 120-character line limit, enforced by [Flake8](.flake8). Run the check:
 
 ```bash
+python -m pip install flake8
 python -m flake8 src/ --max-line-length=120
 ```
-
----
-
-## Roadmap
-
-> 
-
----
-
-## FAQ
-
-> 
 
 ---
 

@@ -40,7 +40,7 @@ PaperVaultQR разбивает текстовые файлы на нескол�
 - Сохранение исходного имени файла в последовательности QR-кодов для точного восстановления
 - Декодирование `png`, `jpg`, `jpeg` из отсканированной папки в порядке имён и восстановление текста или двоичных данных
 - Межблочная коррекция ошибок Рида-Соломона — добавление избыточных QR-блоков (0–100%) для восстановления при потере или повреждении сканов
-- Графический интерфейс (customtkinter) и CLI, с `auto` и 22 встроенными локалями
+- Графический интерфейс (customtkinter) и CLI, с `auto` и 20 встроенными локалями
 
 ## Примечания
 
@@ -103,9 +103,11 @@ python src/core/auto_split_qr.py --lang ru_ru path/to/input.txt
 python src/core/auto_split_qr.py --lang auto path/to/input.txt
 ```
 
+Чтобы выбрать язык при восстановлении, передайте каталог со сканами скрипту `auto_split_qr.py`. Скрипт `scanner_decoder.py` принимает первым аргументом путь к каталогу и определяет язык автоматически.
+
 ```bash
-python src/core/scanner_decoder.py --lang ru_ru path/to/scanned_images_folder
-python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang ru_ru path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang auto path/to/scanned_images_folder
 ```
 
 ### Поддерживаемые локали
@@ -115,6 +117,8 @@ python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
 ---
 
 ## GUI
+
+Включите межблочную коррекцию в графическом интерфейсе до кодирования. Настройки интерфейса сохраняются в `~/.papervaultqr/config.json`. При кодировании из командной строки используются стандартные параметры без избыточности. Всего допускается 255 блоков, из которых минимум два нужны для коррекции. Если блоков данных больше 253, программа выдаст предупреждение и продолжит работу без избыточности. Перед печатью проверьте журнал.
 
 - Выбор одного или нескольких файлов для кодирования
 - Выбор папки для декодирования
@@ -183,16 +187,15 @@ PaperVaultQR/
 │   ├── i18n/
 │   │   ├── core_texts.py       # Строки CLI i18n
 │   │   ├── ui_texts.py         # Строки GUI i18n
-│   │   └── locales/            # Файлы перевода (22 языка)
+│   │   └── locales/            # Файлы перевода (20 языков)
+│   ├── config.py               # ~/.papervaultqr/config.json
 │   ├── gui.py                  # GUI (customtkinter)
 │   ├── app_version.py          # Утилита версии
 │   └── icon/                   # Иконки приложения
 ├── Picture/                    # Скриншоты и логотипы
 ├── scripts/                    # Вспомогательные скрипты разработки
-├── build/                      # Артефакты сборки
 ├── build_gui_exe.bat           # Скрипт сборки для Windows (PyInstaller)
 ├── build_gui_linux.sh          # Скрипт сборки для Linux (PyInstaller)
-├── gui.spec                    # Файл спецификации PyInstaller (устар.)
 └── .github/workflows/
     ├── ci.yml                  # Проверка синтаксиса и импорта
     └── release.yml             # Сборка и релиз по тегу v*
@@ -205,6 +208,7 @@ PaperVaultQR/
 ### Windows
 
 ```bat
+python -m pip install numpy reedsolo
 build_gui_exe.bat
 ```
 
@@ -237,20 +241,9 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 PEP 8, ограничение длины строки 120 символов, проверка через [Flake8](.flake8):
 
 ```bash
+python -m pip install flake8
 python -m flake8 src/ --max-line-length=120
 ```
-
----
-
-## Roadmap
-
-> 
-
----
-
-## FAQ
-
-> 
 
 ---
 
