@@ -40,7 +40,7 @@ PaperVaultQR divide archivos de texto en múltiples códigos QR, genera un docum
 - Preserva el nombre de archivo original en la secuencia de QR para una recuperación precisa
 - Decodifica imágenes `png`, `jpg`, `jpeg` de una carpeta escaneada en orden de nombre de archivo y restaura los datos de texto o binarios
 - Corrección de errores Reed-Solomon entre bloques: añade bloques de QR redundantes (0–100%) para recuperar datos de escaneos faltantes o dañados
-- GUI de escritorio (customtkinter) y CLI, con `auto` más 22 idiomas integrados
+- GUI de escritorio (customtkinter) y CLI, con `auto` más 20 idiomas integrados
 
 ## Notas
 
@@ -103,9 +103,11 @@ python src/core/auto_split_qr.py --lang en_us ruta/al/input.txt
 python src/core/auto_split_qr.py --lang auto ruta/al/input.txt
 ```
 
+Para elegir el idioma de recuperación, pase la carpeta de escaneos a `auto_split_qr.py`. El script `scanner_decoder.py` interpreta el primer argumento como una carpeta y detecta el idioma automáticamente.
+
 ```bash
-python src/core/scanner_decoder.py --lang ja_jp ruta/a/carpeta_de_imagenes_escaneadas
-python src/core/scanner_decoder.py --lang auto ruta/a/carpeta_de_imagenes_escaneadas
+python src/core/auto_split_qr.py --lang es_es ruta/a/carpeta_de_imagenes_escaneadas
+python src/core/auto_split_qr.py --lang auto ruta/a/carpeta_de_imagenes_escaneadas
 ```
 
 ### Locales soportados
@@ -115,6 +117,8 @@ python src/core/scanner_decoder.py --lang auto ruta/a/carpeta_de_imagenes_escane
 ---
 
 ## Características de la GUI
+
+Configure la redundancia entre bloques en la interfaz gráfica antes de codificar. La interfaz guarda los ajustes en `~/.papervaultqr/config.json`. La CLI usa los valores predeterminados, sin redundancia. El límite es de 255 bloques en total y se necesitan al menos dos bloques de paridad. Si hay más de 253 bloques de datos, el programa avisa y continúa sin redundancia. Revise el registro antes de imprimir.
 
 - Selección de uno o más archivos para codificar
 - Selección de una carpeta para decodificar
@@ -183,16 +187,15 @@ PaperVaultQR/
 │   ├── i18n/
 │   │   ├── core_texts.py       # Cadenas i18n de la CLI
 │   │   ├── ui_texts.py         # Cadenas i18n de la GUI
-│   │   └── locales/            # Archivos de traducción JSON (22 locales)
+│   │   └── locales/            # Archivos de traducción JSON (20 locales)
+│   ├── config.py               # ~/.papervaultqr/config.json
 │   ├── gui.py                  # GUI de escritorio (customtkinter)
 │   ├── app_version.py          # Ayudante de versión
 │   └── icon/                   # Iconos de la aplicación
 ├── Picture/                    # Capturas de pantalla y activos del logo
 ├── scripts/                    # Scripts de ayuda para el desarrollo
-├── build/                      # Artefactos de compilación
 ├── build_gui_exe.bat           # Script de compilación de PyInstaller para Windows
 ├── build_gui_linux.sh          # Script de compilación de PyInstaller para Linux
-├── gui.spec                    # Archivo spec de PyInstaller (legacy)
 └── .github/workflows/
     ├── ci.yml                  # Verificación de lint e importaciones
     └── release.yml             # Compilación y lanzamiento en etiqueta v*
@@ -205,6 +208,7 @@ PaperVaultQR/
 ### Windows
 
 ```bat
+python -m pip install numpy reedsolo
 build_gui_exe.bat
 ```
 
@@ -237,20 +241,9 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 PEP 8 con un límite de línea de 120 caracteres, aplicado por [Flake8](.flake8). Ejecute la verificación:
 
 ```bash
+python -m pip install flake8
 python -m flake8 src/ --max-line-length=120
 ```
-
----
-
-## Hoja de ruta (Roadmap)
-
-> 
-
----
-
-## FAQ
-
-> 
 
 ---
 

@@ -109,9 +109,11 @@ python src/core/auto_split_qr.py --lang zh_cn path/to/input.txt
 python src/core/auto_split_qr.py --lang auto path/to/input.txt
 ```
 
+복원 언어를 지정하려면 `auto_split_qr.py`에 스캔 화상 폴더를 넘기십시오. `scanner_decoder.py`는 첫 인수를 폴더 경로로 읽고 언어를 자동으로 선택합니다.
+
 ```bash
-python src/core/scanner_decoder.py --lang ko_kp path/to/scanned_images_folder
-python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang ko_kp path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang auto path/to/scanned_images_folder
 ```
 
 ### 혁명적 언어 대오 (Supported Locales)
@@ -121,6 +123,8 @@ python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
 ---
 
 ## 주체적 QR 배치 작전도 (GUI Features)
+
+블록 간 오류 수정을 쓰려면 부호화 전에 GUI에서 잉여 블록 비률을 정하십시오. GUI 설정은 `~/.papervaultqr/config.json`에 보관됩니다. 명령행에서는 잉여 블록이 없는 기본 설정을 씁니다. 전체 한도는 255개이며 잉여 블록이 적어도 2개 필요합니다. 자료 블록이 253개를 넘으면 경고를 내고 잉여 블록 없이 계속합니다. 인쇄 전에 기록을 확인하십시오.
 
 - 하나 또는 여러 파일을 선택하여 부호화
 - 폴더를 선택하여 복호화
@@ -190,16 +194,15 @@ PaperVaultQR/
 │   ├── i18n/
 │   │   ├── core_texts.py       # CLI 국제화
 │   │   ├── ui_texts.py         # GUI 국제화
-│   │   └── locales/            # JSON 번역 파일 (22개 언어)
+│   │   └── locales/            # JSON 번역 파일 (20개 언어)
+│   ├── config.py               # ~/.papervaultqr/config.json
 │   ├── gui.py                  # 마우스를 쥔 로동계급을 위한 데스크톱 쏘프트웨어
 │   ├── app_version.py          # 버전 관리
 │   └── icon/                   # 혁명적 아이콘
 ├── Picture/                    # 혁명의 현지지도 화상과 표식
 ├── scripts/                    # 발전적 보조 스크립트
-├── build/                      # 건설 성과물
 ├── build_gui_exe.bat           # Windows용 실행 파일 조립 용광로
 ├── build_gui_linux.sh          # Linux용 혁명적 스크립트
-├── gui.spec                    # PyInstaller 명세 (구판)
 └── .github/workflows/
     ├── ci.yml                  # 문법 및 수입 검사
     └── release.yml             # v* 표식으로 건설 및 반포
@@ -212,6 +215,7 @@ PaperVaultQR/
 ### Windows
 
 ```bat
+python -m pip install numpy reedsolo
 build_gui_exe.bat
 ```
 
@@ -244,14 +248,9 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 PEP 8을 준수하고 행 길이는 120자로 제한합니다. [Flake8](.flake8)로 검사:
 
 ```bash
+python -m pip install flake8
 python -m flake8 src/ --max-line-length=120
 ```
-
----
-
-## 주체적 미래 계획 (Roadmap)
-
-> 
 
 ---
 

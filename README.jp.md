@@ -40,7 +40,7 @@ PaperVaultQR は、テキストファイルを複数の QR コードに分割し
 - QR シーケンス内に元のファイル名を保持し、復元時にファイル名を維持
 - スキャン画像フォルダ内の `png`、`jpg`、`jpeg` をファイル名順に解析し、テキストまたはバイナリデータを復元
 - クロスブロック Reed-Solomon 誤り訂正 — 冗長 QR ブロック（0–100%）を追加し、QR コードの欠落や破損から復元
-- デスクトップ GUI（customtkinter）と CLI をサポート、`auto` と 22 の内蔵 locale
+- デスクトップ GUI（customtkinter）と CLI をサポート、`auto` と 20 の内蔵 locale
 
 ## 重要な注意
 
@@ -102,9 +102,11 @@ python src/core/auto_split_qr.py --lang en_us path/to/input.txt
 python src/core/auto_split_qr.py --lang auto path/to/input.txt
 ```
 
+復元時の言語を指定するには、スキャン画像のフォルダーを `auto_split_qr.py` に渡します。`scanner_decoder.py` を単体で実行すると、第 1 引数をフォルダー名として扱い、言語は自動判定します。
+
 ```bash
-python src/core/scanner_decoder.py --lang ja_jp path/to/scanned_images_folder
-python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang ja_jp path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang auto path/to/scanned_images_folder
 ```
 
 ### 対応 locale
@@ -114,6 +116,8 @@ python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
 ---
 
 ## GUI 機能
+
+ブロック間の誤り訂正を使う場合は、エンコード前に GUI で冗長度を設定してください。GUI の設定は `~/.papervaultqr/config.json` に保存されます。CLI では既定値が使われ、冗長ブロックは追加されません。合計の上限は 255 ブロックで、冗長ブロックが最低 2 個必要です。データが 253 ブロックを超えると警告が出て、冗長ブロックなしで処理が続きます。印刷前にログを確認してください。
 
 - 1 つ以上のファイルを選択してエンコード
 - フォルダを選択してデコード
@@ -182,16 +186,15 @@ PaperVaultQR/
 │   ├── i18n/
 │   │   ├── core_texts.py       # CLI 国際化文字列
 │   │   ├── ui_texts.py         # GUI 国際化文字列
-│   │   └── locales/            # JSON 翻訳ファイル（22 言語）
+│   │   └── locales/            # JSON 翻訳ファイル（20 言語）
+│   ├── config.py               # ~/.papervaultqr/config.json
 │   ├── gui.py                  # デスクトップ GUI（customtkinter）
 │   ├── app_version.py          # バージョン管理
 │   └── icon/                   # アプリアイコン
 ├── Picture/                    # スクリーンショットとロゴ
 ├── scripts/                    # 開発補助スクリプト
-├── build/                      # ビルド成果物
 ├── build_gui_exe.bat           # Windows PyInstaller ビルドスクリプト
 ├── build_gui_linux.sh          # Linux PyInstaller ビルドスクリプト
-├── gui.spec                    # PyInstaller spec ファイル（旧版）
 └── .github/workflows/
     ├── ci.yml                  # 文法チェックとインポートチェック
     └── release.yml             # v* タグでビルド＆リリース
@@ -204,6 +207,7 @@ PaperVaultQR/
 ### Windows
 
 ```bat
+python -m pip install numpy reedsolo
 build_gui_exe.bat
 ```
 
@@ -236,20 +240,9 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 PEP 8 準拠、行長制限 120 文字。 [Flake8](.flake8) でチェック：
 
 ```bash
+python -m pip install flake8
 python -m flake8 src/ --max-line-length=120
 ```
-
----
-
-## Roadmap
-
-> 
-
----
-
-## FAQ
-
-> 
 
 ---
 

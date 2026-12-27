@@ -40,7 +40,7 @@ PaperVaultQR 可将文本文件切分为多个二维码，生成适合打印的 
 - 在二维码序列中保留原始文件名，便于恢复时沿用原命名
 - 从扫描图片目录按文件名顺序解析 `png`、`jpg`、`jpeg` 并恢复文本或二进制数据
 - 跨块 Reed-Solomon 纠错 — 添加冗余 QR 块（0–100%），可在部分二维码丢失或损坏时恢复
-- 桌面 GUI（customtkinter）和 CLI，语言支持 `auto` 以及 22 个内置 locale
+- 桌面 GUI（customtkinter）和 CLI，语言支持 `auto` 以及 20 个内置 locale
 
 ## 重要说明
 
@@ -102,9 +102,11 @@ python src/core/auto_split_qr.py --lang en_us path/to/input.txt
 python src/core/auto_split_qr.py --lang auto path/to/input.txt
 ```
 
+要指定恢复时的语言，请将扫描目录传给 `auto_split_qr.py`。单独运行 `scanner_decoder.py` 时，第一个参数是目录，语言由程序自动检测。
+
 ```bash
-python src/core/scanner_decoder.py --lang zh_cn path/to/scanned_images_folder
-python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang zh_cn path/to/scanned_images_folder
+python src/core/auto_split_qr.py --lang auto path/to/scanned_images_folder
 ```
 
 ### 支持的语言
@@ -114,6 +116,8 @@ python src/core/scanner_decoder.py --lang auto path/to/scanned_images_folder
 ---
 
 ## GUI 功能
+
+需要跨块纠错时，请在 GUI 中设置冗余比例后再编码。GUI 配置保存在 `~/.papervaultqr/config.json`，命令行编码使用内置默认值，跨块纠错关闭。数据块和冗余块合计最多 255 块，且至少需要 2 个冗余块。数据超过 253 块时，程序会提示并继续生成无冗余的文档，打印前请检查日志。
 
 - 选择一个或多个文件进行编码
 - 选择一个文件夹进行解码
@@ -182,16 +186,15 @@ PaperVaultQR/
 │   ├── i18n/
 │   │   ├── core_texts.py       # CLI 国际化字符串
 │   │   ├── ui_texts.py         # GUI 国际化字符串
-│   │   └── locales/            # JSON 翻译文件（22 种语言）
+│   │   └── locales/            # JSON 翻译文件（20 种语言）
+│   ├── config.py               # ~/.papervaultqr/config.json
 │   ├── gui.py                  # 桌面 GUI（customtkinter）
 │   ├── app_version.py          # 版本号辅助工具
 │   └── icon/                   # 应用图标
 ├── Picture/                    # 截图和 Logo 资源
 ├── scripts/                    # 开发辅助脚本
-├── build/                      # 构建产物
 ├── build_gui_exe.bat           # Windows PyInstaller 构建脚本
 ├── build_gui_linux.sh          # Linux PyInstaller 构建脚本
-├── gui.spec                    # PyInstaller spec 文件（旧版）
 └── .github/workflows/
     ├── ci.yml                  # 语法检查和导入检查
     └── release.yml             # v* 标签推送时构建并发布
@@ -204,6 +207,7 @@ PaperVaultQR/
 ### Windows
 
 ```bat
+python -m pip install numpy reedsolo
 build_gui_exe.bat
 ```
 
@@ -236,20 +240,9 @@ pip install segno python-docx pillow pyzbar customtkinter numpy reedsolo
 遵循 PEP 8，行长度限制 120 字符，使用 [Flake8](.flake8) 检查：
 
 ```bash
+python -m pip install flake8
 python -m flake8 src/ --max-line-length=120
 ```
-
----
-
-## Roadmap
-
-> 
-
----
-
-## FAQ
-
-> 
 
 ---
 
